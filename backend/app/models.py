@@ -245,6 +245,17 @@ async def mark_password_reset_used(token_id: int):
     await conn.close()
 
 
+async def get_password_hash(user_id: int) -> Optional[str]:
+    """Retorna apenas o hash da senha (uso interno na troca de senha)."""
+    conn = await get_db_connection()
+    async with conn.execute(
+        "SELECT hashed_password FROM users WHERE id = ?", (user_id,)
+    ) as cursor:
+        row = await cursor.fetchone()
+    await conn.close()
+    return row[0] if row else None
+
+
 async def update_user_password(user_id: int, hashed_password: str):
     """Atualiza a senha do usuário."""
     conn = await get_db_connection()

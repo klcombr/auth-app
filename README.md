@@ -2,6 +2,8 @@
 
 Projeto educacional completo de autenticação fullstack com **FastAPI** (backend) e **Next.js** (frontend).
 
+[![CI](https://github.com/klcombr/auth-app/actions/workflows/ci.yml/badge.svg)](https://github.com/klcombr/auth-app/actions/workflows/ci.yml)
+
 ## Funcionalidades
 
 - [x] Registro de usuários com validação de senha
@@ -120,10 +122,17 @@ RESET_TOKEN_EXPIRE=1
 
 ## Testes
 
+A suíte cobre registro, login, rotação de refresh token, logout, perfil, troca de senha e
+recuperação de senha, com banco SQLite temporário por teste.
+
 ```bash
 cd backend
-pytest -v
+pip install -r requirements.txt
+python -m pytest
 ```
+
+O CI (`.github/workflows/ci.yml`) roda `pytest` no backend e `npm run build` no frontend a cada
+push e pull request.
 
 ## Notas
 

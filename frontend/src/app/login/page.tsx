@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import axios from 'axios'
 import { useRouter } from 'next/navigation'
-import styles from '@/styles/Login.module.css'
+import styles from '../../styles/Login.module.css'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/auth'
 

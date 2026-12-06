@@ -4,8 +4,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.security import OAuth2PasswordBearer
 
 from app.models import (
-    get_user_by_id, update_user, get_all_users,
-    get_user_by_email, update_user_password,
+    get_user_by_id, get_password_hash, update_user, get_all_users,
+    update_user_password,
 )
 from app.schemas import UserOut, UpdateProfileRequest, ChangePasswordRequest, UserListResponse
 from app.utils import hash_password, verify_password, validate_password_strength, decode_token
@@ -59,8 +59,8 @@ async def change_password(
     current_user: dict = Depends(get_current_user)
 ):
     """Altera a senha do usuário autenticado."""
-    user = await get_user_by_id(current_user["id"])
-    if not verify_password(body.current_password, user["hashed_password"]):
+    hashed_password = await get_password_hash(current_user["id"])
+    if not hashed_password or not verify_password(body.current_password, hashed_password):
         raise HTTPException(status_code=400, detail="Senha atual incorreta")
 
     valid, msg = validate_password_strength(body.new_password)

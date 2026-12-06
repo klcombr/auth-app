@@ -1,4 +1,4 @@
-"""Schemas - Definições de请求/resposta da API."""
+"""Schemas - Definições de requisição/resposta da API."""
 
 from datetime import datetime
 from typing import Optional
